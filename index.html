@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avengers Assemble Calculator</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-hero="ironman">
+  <!-- Background layers -->
+  <canvas id="space"></canvas>
+  <div class="nebula n1"></div>
+  <div class="nebula n2"></div>
+  <div class="nebula n3"></div>
+  <canvas id="fx"></canvas>
+
+  <!-- Intro / boot sequence -->
+  <div id="intro" aria-hidden="true">
+    <div class="hex-grid"></div>
+    <div class="boot-ring r1"></div>
+    <div class="boot-ring r2"></div>
+    <div class="boot-ring r3"></div>
+    <pre id="bootText"></pre>
+    <h1 class="intro-title">
+      <span class="t1">AVENGERS</span>
+      <span class="t2">ASSEMBLE</span>
+      <span class="t3">CALCULATOR</span>
+    </h1>
+    <div class="intro-shock"></div>
+    <button id="skipIntro">SKIP ▸</button>
+  </div>
+
+  <main id="stage">
+    <header class="top">
+      <h1 class="logo">
+        <span class="logo-a">A</span>
+        <span class="logo-text">VENGERS <em>CALC</em></span>
+      </h1>
+      <p class="subtitle">Earth's Mightiest Mathematics</p>
+    </header>
+
+    <!-- Hero switcher -->
+    <nav class="heroes" aria-label="Choose your hero theme">
+      <button class="hero-btn" data-hero="ironman" title="Iron Man"><span class="ico ico-ironman"></span><span class="hname">Iron Man</span></button>
+      <button class="hero-btn" data-hero="cap" title="Captain America"><span class="ico ico-cap"></span><span class="hname">Captain</span></button>
+      <button class="hero-btn" data-hero="thor" title="Thor"><span class="ico ico-thor"></span><span class="hname">Thor</span></button>
+      <button class="hero-btn" data-hero="hulk" title="Hulk"><span class="ico ico-hulk"></span><span class="hname">Hulk</span></button>
+      <button class="hero-btn" data-hero="widow" title="Black Widow"><span class="ico ico-widow"></span><span class="hname">Widow</span></button>
+      <button class="hero-btn" data-hero="thanos" title="Thanos"><span class="ico ico-thanos"></span><span class="hname">Thanos</span></button>
+    </nav>
+
+    <div class="calc-wrap" id="calcWrap">
+      <section class="calc" id="calc" aria-label="Calculator">
+        <div class="calc-border"></div>
+        <div class="scanlines"></div>
+
+        <div class="calc-head">
+          <div class="reactor" id="reactor">
+            <div class="r-core"></div>
+            <div class="r-ring"></div>
+            <div class="r-coils"></div>
+          </div>
+          <div class="status">
+            <span class="status-line" id="statusLine">J.A.R.V.I.S. ONLINE</span>
+            <span class="status-sub" id="heroName">MARK LXXXV · ARMOR READY</span>
+          </div>
+          <div class="head-tools">
+            <button class="tool" id="historyBtn" title="Mission Log">☰</button>
+            <button class="tool" id="muteBtn" title="Toggle sound">🔊</button>
+          </div>
+        </div>
+
+        <div class="display" id="display">
+          <div class="hud-corners"><i></i><i></i><i></i><i></i></div>
+          <div class="expr" id="expr">&nbsp;</div>
+          <div class="result" id="result" aria-live="polite">0</div>
+          <div class="hud-bar"><span></span></div>
+        </div>
+
+        <div class="keys" id="keys">
+          <button class="key fn" data-action="clear">AC</button>
+          <button class="key fn" data-action="sign">±</button>
+          <button class="key fn" data-action="percent">%</button>
+          <button class="key op" data-op="/" data-glyph="gauntlet" aria-label="divide"><span>÷</span></button>
+
+          <button class="key num" data-num="7">7</button>
+          <button class="key num" data-num="8">8</button>
+          <button class="key num" data-num="9">9</button>
+          <button class="key op" data-op="*" data-glyph="claw" aria-label="multiply"><span>×</span></button>
+
+          <button class="key num" data-num="4">4</button>
+          <button class="key num" data-num="5">5</button>
+          <button class="key num" data-num="6">6</button>
+          <button class="key op" data-op="-" data-glyph="hammer" aria-label="subtract"><span>−</span></button>
+
+          <button class="key num" data-num="1">1</button>
+          <button class="key num" data-num="2">2</button>
+          <button class="key num" data-num="3">3</button>
+          <button class="key op" data-op="+" data-glyph="shield" aria-label="add"><span>+</span></button>
+
+          <button class="key num" data-action="back" aria-label="delete">⌫</button>
+          <button class="key num" data-num="0">0</button>
+          <button class="key num" data-action="dot">.</button>
+          <button class="key eq" data-action="equals" aria-label="equals"><span class="eq-sym">=</span><span class="eq-txt">ASSEMBLE</span></button>
+        </div>
+
+        <div class="stones" aria-hidden="true">
+          <i class="s-space"></i><i class="s-mind"></i><i class="s-reality"></i><i class="s-power"></i><i class="s-time"></i><i class="s-soul"></i>
+        </div>
+      </section>
+
+      <aside class="log" id="log" aria-label="Mission log">
+        <h2>MISSION LOG</h2>
+        <ul id="logList"><li class="empty">No missions yet.</li></ul>
+        <button class="log-clear" id="logClear">Clear log</button>
+      </aside>
+    </div>
+
+    <footer class="foot">Keyboard ready: 0–9 · + − * / · Enter · Backspace · Esc</footer>
+  </main>
+
+  <div id="flash"></div>
+  <div id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
